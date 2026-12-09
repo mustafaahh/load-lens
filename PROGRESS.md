@@ -8,3 +8,7 @@ Prompt 4 done: created engine/loadlens/simulator.py and engine/tests/test_simula
 Prompt 5 done: created engine/loadlens/metrics.py and engine/tests/test_metrics.py.
 Prompt 6 done: added auto-scaling to simulator.py, created engine/loadlens/cli.py and engine/tests/test_autoscale.py.
 Prompt 7 done: created engine/loadlens/analysis.py and engine/tests/test_analysis.py (Phase 1 complete).
+Prompt 8 done: created backend skeleton (venv, requirements, app config/db/models/schemas/routers/main, loadlens.db tables, and tests/test_health.py).
+Prompt 9 done: added scenarios and runs REST endpoints, Pydantic validation via Scenario.from_dict, startup scenario seeding, and tests in backend/tests/test_scenarios_and_runs.py.
+Prompt 10 done: created backend/app/runtime.py (RunManager) and backend/app/routers/live.py (/ws/runs/{run_id}), wired into main.py, with tests in backend/tests/test_live.py.
+Prompt 11 done: created backend/app/routers/analysis.py (compare, sweep, recommend, capacity with thread-pool execution and request-hash cache), wired into main.py, with tests in backend/tests/test_analysis_api.py.
