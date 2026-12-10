@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 from collections.abc import Mapping
 from datetime import datetime
 from typing import Any
@@ -339,3 +340,51 @@ class CapacityResponse(BaseModel):
     target_utilization: float
     total_capacity_rps: float
     explanation: str
+
+
+class ReportCreateRequest(BaseModel):
+    """Request body for POST /reports: run_id or scenario config plus sla_p95_ms."""
+
+    run_id: int | None = None
+    scenario: ScenarioConfigSchema | None = None
+    config: ScenarioConfigSchema | None = None
+    sla_p95_ms: float = 300.0
+
+    @model_validator(mode="before")
+    @classmethod
+    def _accept_flat_scenario(cls, data: Any) -> Any:
+        if (
+            isinstance(data, Mapping)
+            and "scenario" not in data
+            and "config" not in data
+            and "run_id" not in data
+            and "servers" in data
+        ):
+            copied = dict(data)
+            sla = copied.pop("sla_p95_ms", 300.0)
+            return {"scenario": copied, "sla_p95_ms": sla}
+        return data
+
+    @model_validator(mode="after")
+    def _validate_request(self) -> ReportCreateRequest:
+        has_inline = self.scenario is not None or self.config is not None
+        if self.scenario is not None and self.config is not None:
+            raise ValueError("Provide either 'scenario' or 'config', not both.")
+        if self.run_id is not None and has_inline:
+            raise ValueError(
+                "Provide either 'run_id' or an inline scenario config, not both."
+            )
+        if self.run_id is None and not has_inline:
+            raise ValueError(
+                "Provide either 'run_id' or an inline scenario config."
+            )
+        if not math.isfinite(self.sla_p95_ms) or self.sla_p95_ms <= 0:
+            raise ValueError("sla_p95_ms must be a finite positive number.")
+        return self
+
+
+class ReportCreateResponse(BaseModel):
+    """Response body for POST /reports."""
+
+    report_id: str
+    download_url: str

@@ -12,6 +12,7 @@ from app.routers import (
     analysis_router,
     health_router,
     live_router,
+    reports_router,
     runs_router,
     scenarios_router,
 )
@@ -53,6 +54,7 @@ def create_app() -> FastAPI:
     application.include_router(runs_router)
     application.include_router(live_router)
     application.include_router(analysis_router)
+    application.include_router(reports_router)
     return application
 
 

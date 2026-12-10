@@ -12,3 +12,4 @@ Prompt 8 done: created backend skeleton (venv, requirements, app config/db/model
 Prompt 9 done: added scenarios and runs REST endpoints, Pydantic validation via Scenario.from_dict, startup scenario seeding, and tests in backend/tests/test_scenarios_and_runs.py.
 Prompt 10 done: created backend/app/runtime.py (RunManager) and backend/app/routers/live.py (/ws/runs/{run_id}), wired into main.py, with tests in backend/tests/test_live.py.
 Prompt 11 done: created backend/app/routers/analysis.py (compare, sweep, recommend, capacity with thread-pool execution and request-hash cache), wired into main.py, with tests in backend/tests/test_analysis_api.py.
+Prompt 12 done: created backend/app/reports.py and backend/app/routers/reports.py (POST /reports, GET /reports/{report_id}/download, ReportLab PDF + matplotlib charts), wired into main.py, with tests in backend/tests/test_reports.py.
