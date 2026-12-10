@@ -3,7 +3,7 @@ import { AppShell } from './components/layout/AppShell'
 import { AnalyticsPage } from './pages/AnalyticsPage'
 import { CommandCenter } from './pages/CommandCenter'
 import { OptimizationPage } from './pages/OptimizationPage'
-import { SimulationLabPage } from './pages/SimulationLabPage'
+import { SimulationLab } from './pages/SimulationLab'
 
 export function App() {
   return (
@@ -11,7 +11,7 @@ export function App() {
       <Routes>
         <Route element={<AppShell />}>
           <Route index element={<CommandCenter />} />
-          <Route path="/lab" element={<SimulationLabPage />} />
+          <Route path="/lab" element={<SimulationLab />} />
           <Route path="/analytics" element={<AnalyticsPage />} />
           <Route path="/optimization" element={<OptimizationPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

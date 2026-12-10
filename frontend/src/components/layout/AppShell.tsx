@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { api } from '../../api/client'
 import { useLiveRun } from '../../hooks/useLiveRun'
 import { bootstrapInitialRun, useLiveStore } from '../../store/liveStore'
+import { useToastStore } from '../../store/toastStore'
 import { Button } from '../ui/Button'
 import { ToastContainer } from '../ui/Toast'
-import type { ToastItem, ToastVariant } from '../ui/Toast'
+import type { ToastVariant } from '../ui/Toast'
 import { Sidebar } from './Sidebar'
 import { TopBar } from './TopBar'
 
@@ -41,23 +42,15 @@ export function AppShell() {
   const error = useLiveStore((s) => s.error)
   const { send } = useLiveRun(runId)
 
-  const [toasts, setToasts] = useState<ToastItem[]>([])
-  const [toastSeq, setToastSeq] = useState(1)
-
-  const dismissToast = useCallback((id: string) => {
-    setToasts((prev) => prev.filter((item) => item.id !== id))
-  }, [])
+  const toasts = useToastStore((s) => s.items)
+  const dismissToast = useToastStore((s) => s.dismissToast)
+  const pushToast = useToastStore((s) => s.pushToast)
 
   const notify = useCallback(
     (variant: ToastVariant, title: string, message: string) => {
-      const id = `toast-${toastSeq}`
-      setToastSeq((n) => n + 1)
-      setToasts((prev) => [...prev.slice(-3), { id, variant, title, message }])
-      window.setTimeout(() => {
-        dismissToast(id)
-      }, 3500)
+      pushToast(variant, title, message)
     },
-    [dismissToast, toastSeq],
+    [pushToast],
   )
 
   useEffect(() => {
