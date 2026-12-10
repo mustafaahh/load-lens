@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0a0c10;
+  --color-panel: #11141a;
+  --color-panel2: #171b23;
+  --color-border: #1e232c;
+  --color-text: #f5f7fa;
+  --color-muted: #8a93a3;
+  --color-accent: #3b82f6;
+  --color-ok: #22c55e;
+  --color-warn: #f59e0b;
+  --color-danger: #ef4444;
+
+  --radius-panel: 12px;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    height: 100%;
+    min-height: 100%;
+    background-color: #0a0c10;
+    color: #f5f7fa;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.45;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  input[type="range"].ll-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 9999px;
+    background: #171b23;
+    border: 1px solid #1e232c;
+    outline: none;
+  }
+
+  input[type="range"].ll-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: #3b82f6;
+    border: 2px solid #f5f7fa;
+    cursor: pointer;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+  }
+
+  input[type="range"].ll-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: #3b82f6;
+    border: 2px solid #f5f7fa;
+    cursor: pointer;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+  }
+}

@@ -13,3 +13,5 @@ Prompt 9 done: added scenarios and runs REST endpoints, Pydantic validation via 
 Prompt 10 done: created backend/app/runtime.py (RunManager) and backend/app/routers/live.py (/ws/runs/{run_id}), wired into main.py, with tests in backend/tests/test_live.py.
 Prompt 11 done: created backend/app/routers/analysis.py (compare, sweep, recommend, capacity with thread-pool execution and request-hash cache), wired into main.py, with tests in backend/tests/test_analysis_api.py.
 Prompt 12 done: created backend/app/reports.py and backend/app/routers/reports.py (POST /reports, GET /reports/{report_id}/download, ReportLab PDF + matplotlib charts), wired into main.py, with tests in backend/tests/test_reports.py.
+Prompt 13 done: scaffolded Vite + React + TypeScript frontend in frontend/ with Tailwind design tokens, Inter & JetBrains Mono fonts, reusable src/components/ui/ primitives, and design system demo page.
+Prompt 14 done: built app shell in frontend/src (Sidebar, TopBar, AppShell, src/api/client.ts, src/store/liveStore.ts, src/hooks/useLiveRun.ts, and 4 route placeholder pages matching docs/prototype.html).

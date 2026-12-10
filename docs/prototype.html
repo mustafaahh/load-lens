@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Load Lens</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0c10;--pn:#11141a;--p2:#171b23;--bd:#1e232c;--tx:#f5f7fa;--mu:#8a93a3;--bl:#3b82f6;--ok:#22c55e;--wa:#f59e0b;--er:#ef4444;--m:'JetBrains Mono',ui-monospace,Menlo,monospace;--s:Inter,system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:13px/1.45 var(--s)}
+#app{display:grid;grid-template-columns:208px 1fr;height:100%}
+nav{background:var(--pn);border-right:1px solid var(--bd);padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+.brand{font:700 15px var(--m);padding:4px 8px 16px;display:flex;gap:8px;align-items:center}.brand i{width:10px;height:10px;border-radius:3px;background:var(--bl);box-shadow:0 0 12px var(--bl)}
+nav button{all:unset;cursor:pointer;padding:9px 10px;border-radius:8px;color:var(--mu);font-weight:500}
+nav button:hover{background:var(--p2);color:var(--tx)}nav button.on{background:#14233f;color:#fff;box-shadow:inset 2px 0 var(--bl)}
+.foot{margin-top:auto;font:11px var(--m);color:var(--mu);padding:8px}
+main{display:flex;flex-direction:column;min-width:0;height:100%}
+.top{display:flex;gap:10px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--bd);background:var(--pn);flex-wrap:wrap}
+.chip{font:11px var(--m);padding:5px 9px;border:1px solid var(--bd);border-radius:999px;color:var(--mu);background:var(--bg)}
+.chip b{color:var(--tx);font-weight:500}
+.ttl{display:flex;flex-direction:column;line-height:1.25}.ttl b{font:600 15px var(--s)}.ttl span{color:var(--mu);font-size:11px}
+.strip{display:flex;border:1px solid var(--bd);border-radius:10px;background:var(--bg);overflow:hidden;flex-wrap:wrap}
+.cell{display:flex;flex-direction:column;padding:6px 14px;border-right:1px solid var(--bd);min-width:92px}.cell:last-child{border-right:0}
+.cell span{font-size:10px;color:var(--mu)}.cell b{font:500 12px var(--m)}.cell select{all:unset;cursor:pointer;font:500 12px var(--m);color:var(--bl)}.cell select option{background:#11141a;color:#f5f7fa}
+.live{display:flex;align-items:center;font:500 12px var(--m)}
+.btn,select,input[type=number]{font:500 12px var(--s);background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 11px;cursor:pointer}
+.btn.pri{background:var(--bl);border-color:var(--bl)}.btn.dng{border-color:#5a2226;color:#ff8a8a}.btn:hover{filter:brightness(1.15)}
+.sp{flex:1}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.pg{display:none;padding:16px 18px;overflow:auto;flex:1}.pg.on{display:block}
+.g{display:grid;gap:12px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1.5fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.pn{background:var(--pn);border:1px solid var(--bd);border-radius:12px;padding:14px;min-width:0}
+.pn h3{margin:0 0 10px;font:600 12px var(--s);color:var(--mu)}
+.k{font:500 26px var(--m)}.k small{font-size:12px;color:var(--mu)}.d{font:11px var(--m);color:var(--mu)}
+table{width:100%;border-collapse:collapse;font:12px var(--m)}th{text-align:left;color:var(--mu);font-weight:400;padding:6px 4px;border-bottom:1px solid var(--bd)}td{padding:7px 4px;border-bottom:1px solid #161a21}
+.bar{height:6px;background:var(--bd);border-radius:4px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--bl);transition:width .5s}
+.st{font:11px var(--m);padding:2px 7px;border-radius:6px}.up{background:#0f2a1a;color:var(--ok)}.dn{background:#2e1214;color:var(--er)}.dg{background:#2e2410;color:var(--wa)}
+canvas{width:100%;height:190px;display:block}
+.log{font:11px var(--m);max-height:210px;overflow:auto}.log div{padding:4px 0;border-bottom:1px solid #161a21;color:var(--mu)}.log b{color:var(--tx);font-weight:400}
+.row{display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap}.row label{color:var(--mu);min-width:120px}
+input[type=range]{accent-color:var(--bl);flex:1;min-width:90px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg .btn.on{background:#14233f;border-color:var(--bl)}
+.rec{border:1px solid var(--bl);background:#0e1a30;border-radius:10px;padding:12px;font-size:13px}
+.flow{animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-16}}
+#toast{position:fixed;right:18px;bottom:18px;background:var(--bl);padding:10px 14px;border-radius:10px;display:none;font-weight:500}
+@media(max-width:860px){#app{grid-template-columns:1fr;grid-template-rows:auto 1fr}nav{flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid var(--bd)}.brand,.foot{display:none}.g4,.g3{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+</style></head><body>
+<div id="app">
+<nav><div class="brand"><i></i>LOAD LENS</div>
+<button data-p="cc">Command Center</button><button data-p="lab">Simulation Lab</button><button data-p="an">Analytics &amp; Comparison</button><button data-p="opt">Optimization &amp; Reports</button>
+<div class="foot">v0.1 prototype<br>engine: in-browser model</div></nav>
+<main>
+<div class="top"><div class="ttl"><b id="tt1">Command Center</b><span id="tt2">Live view</span></div><span class="sp"></span>
+<div class="strip"><div class="cell"><span>Scenario</span><b id="sc">Wave traffic</b></div><div class="cell"><span>Algorithm</span><select id="alg"></select></div><div class="cell"><span>Mode</span><b id="md">Simulated</b></div><div class="cell"><span>Uptime</span><b id="up">00:00</b></div></div>
+<span class="live"><span class="dot" id="dt"></span><b id="rs">Running</b></span>
+<button class="btn pri" id="tg">Pause</button><button class="btn dng" id="fl">Inject failure</button><button class="btn" id="rst">Reset</button><select id="spd"><option value="1000">1x</option><option value="500">2x</option><option value="250">4x</option></select></div>
+
+<section class="pg" id="cc"><div class="g g4">
+<div class="pn"><h3>Requests / sec</h3><div class="k" id="k1"></div><div class="d" id="k1d"></div></div>
+<div class="pn"><h3>p95 latency</h3><div class="k" id="k2"></div><div class="d" id="k2d"></div></div>
+<div class="pn"><h3>Error rate</h3><div class="k" id="k3"></div><div class="d" id="k3d"></div></div>
+<div class="pn"><h3>Healthy servers</h3><div class="k" id="k4"></div><div class="d" id="k4d"></div></div></div>
+<div class="g g2" style="margin-top:12px"><div class="pn"><h3>Live traffic topology</h3><svg id="tp" viewBox="0 0 620 300" style="width:100%;height:300px"></svg></div>
+<div class="pn"><h3>Event timeline</h3><div class="log" id="lg"></div></div></div>
+<div class="g g2" style="margin-top:12px"><div class="pn"><h3>Throughput (blue) and p95 latency (white), last 60 s</h3><canvas id="c1"></canvas></div>
+<div class="pn"><h3>Server health</h3><table id="tb"></table></div></div><div class="pn" style="margin-top:12px"><h3>Live request log</h3><table id="rq"></table></div></section>
+
+<section class="pg" id="lab"><div class="g g2"><div class="pn"><h3>Server pool</h3><div id="pool"></div><div class="row"><button class="btn" id="add">Add server</button></div></div>
+<div class="pn"><h3>Traffic generator</h3><div class="seg" id="pt"></div>
+<h3 style="margin-top:16px">Health checks</h3>
+<div class="row"><label>Interval</label><input type="range" min="1" max="10" value="2" oninput="hi1.textContent=this.value+' s'"><span class="d" id="hi1">2 s</span></div>
+<div class="row"><label>Fail threshold</label><input type="range" min="1" max="6" value="3" oninput="hi2.textContent=this.value+' misses'"><span class="d" id="hi2">3 misses</span></div>
+<h3 style="margin-top:16px">Behavior</h3>
+<div class="row"><label>Sticky sessions</label><input type="checkbox"></div><div class="row"><label>Connection draining</label><input type="checkbox" checked></div>
+<div class="row"><label>Real containers</label><button class="btn" id="dk">Simulated</button></div>
+<div class="d">Docker mode sends the same scenario to containers behind Nginx and compares the results.</div></div></div></section>
+
+<section class="pg" id="an"><div class="g g3"><div class="pn"><h3>Fairest algorithm</h3><div class="k" id="a1"></div></div><div class="pn"><h3>Lowest p95 now</h3><div class="k" id="a2"></div></div>
+<div class="pn"><h3>SLA target (p95, ms)</h3><div class="row"><input type="number" id="sla" value="300" style="width:90px"><span class="d" id="a3"></span></div></div></div>
+<div class="g g2" style="margin-top:12px"><div class="pn"><h3>Load sweep: p95 latency as load increases (ms)</h3><canvas id="c2" style="height:260px"></canvas><div class="seg" id="lgd" style="margin-top:8px"></div></div>
+<div class="pn"><h3>Algorithm comparison at current load</h3><table id="cmp"></table></div></div></section>
+
+<section class="pg" id="opt"><div class="g g2"><div class="pn"><h3>Auto-scaling policy</h3>
+<div class="row"><label>Enabled</label><input type="checkbox" id="au" checked></div>
+<div class="row"><label>Scale up above</label><input type="range" min="50" max="95" value="75" id="hi"><span class="d" id="hv">75%</span></div>
+<div class="row"><label>Scale down below</label><input type="range" min="10" max="50" value="30" id="lo"><span class="d" id="lv">30%</span></div>
+<div class="d">Applies to the live simulation. Try the spike or ramp pattern and watch the Command Center.</div>
+<h3 style="margin-top:16px">Capacity planner</h3><div class="row"><label>Target load (req/s)</label><input type="number" id="tl" value="600" style="width:90px"><span class="d" id="tr"></span></div></div>
+<div class="pn"><h3>Recommendation</h3><div class="rec" id="rc"></div><div class="row" style="margin-top:14px"><button class="btn pri" id="ex">Export PDF report</button></div></div></div></section>
+</main></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),ALG=['Round Robin','Weighted Round Robin','Least Connections','Random'],COL=['#3b82f6','#22d3ee','#ffffff','#8a93a3'],PAT={constant:'Constant',ramp:'Ramp-up',spike:'Spike',wave:'Wave'};
+let S=[[120,3],[120,3],[80,2],[80,2],[40,1]].map((a,i)=>({n:'srv-0'+(i+1),c:a[0],w:a[1],up:1,u:0,sh:0})),alg=2,pat='wave',run=1,t=0,hi=75,lo=30,cool=0,ex=0,hist=[],log=[],last={},br=0,iv;
+const ev=(m,k)=>{log.unshift({t:new Date().toTimeString().slice(0,8),m,k});log=log.slice(0,30)};
+function ev2(a,R,sv,seed){const w=sv.map((s,i)=>!s.up?0:a==0?1:a==1?s.w:a==2?s.c:1+.6*Math.sin(seed*7.1+i*2.3)),T=w.reduce((x,y)=>x+y,0)||1,sh=w.map(x=>x/T),u=sh.map((x,i)=>R*x/sv[i].c);
+let lat=0,err=0;u.forEach((x,i)=>{lat+=sh[i]*15/(1-Math.min(x,.97))+(x>1?sh[i]*300*(x-1):0);err+=Math.max(0,R*sh[i]-sv[i].c)/R});
+const uu=u.filter((x,i)=>sv[i].up),f=uu.length?Math.pow(uu.reduce((x,y)=>x+y,0),2)/(uu.length*uu.reduce((x,y)=>x+y*y,0)||1):0;return{sh,u,p:Math.min(lat*1.6,1500),err,f}}
+const rate=()=>pat=='constant'?240:pat=='ramp'?80+(t*8)%420:pat=='spike'?(t%40<8?540:200):260+150*Math.sin(t/6);
+function tick(){if(!run)return;t++;const R=Math.max(20,rate()+(Math.random()-.5)*20),e=ev2(alg,R,S,t);S.forEach((s,i)=>{s.u=e.u[i];s.sh=e.sh[i]});last={R,e};hist.push({r:R*(1-e.err),p:e.p});hist=hist.slice(-60);
+if(e.p>+$('#sla').value){if(!br){br=1;ev('SLA breached: p95 '+Math.round(e.p)+' ms','er')}}else if(br){br=0;ev('SLA recovered','ok')}
+const up=S.filter(s=>s.up),avg=R/(up.reduce((x,s)=>x+s.c,0)||1);cool--;
+if($('#au').checked&&cool<=0){if(avg>hi/100&&S.length<8){const s={n:'srv-0'+(S.length+1),c:80,w:2,up:1,u:0,sh:0};S.push(s);ex++;ev('Auto-scale up: added '+s.n,'ok');cool=6;pool()}else if(avg<lo/100&&ex>0){const s=S.pop();ex--;ev('Auto-scale down: removed '+s.n,'ok');cool=6;pool()}}
+const m=Math.floor(t/60),s=t%60;$('#up').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');draw()}
+function draw(){const{R,e}=last;if(!e)return;const up=S.filter(s=>s.up).length;
+$('#k1').innerHTML=Math.round(R*(1-e.err))+' <small>req/s</small>';$('#k1d').textContent='offered '+Math.round(R)+' req/s';
+$('#k2').innerHTML=Math.round(e.p)+' <small>ms</small>';$('#k2d').textContent=e.p<=+$('#sla').value?'within SLA':'SLA breached';
+$('#k3').innerHTML=(e.err*100).toFixed(1)+' <small>%</small>';$('#k3d').textContent=e.err>.01?'servers saturated':'no saturation';
+$('#k4').innerHTML=up+' <small>/ '+S.length+'</small>';$('#k4d').textContent=ALG[alg];
+const n=S.length;let h='<rect x="20" y="130" width="80" height="40" rx="8" fill="#171b23" stroke="#1e232c"/><text x="60" y="155" fill="#8a93a3" font-family="JetBrains Mono" font-size="11" text-anchor="middle">clients</text><rect x="210" y="115" width="110" height="70" rx="12" fill="#14233f" stroke="#3b82f6"/><text x="265" y="145" fill="#fff" font-family="JetBrains Mono" font-size="12" text-anchor="middle">LOAD BALANCER</text><text x="265" y="165" fill="#8a93a3" font-family="JetBrains Mono" font-size="10" text-anchor="middle">'+ALG[alg]+'</text><path class="flow" d="M100 150H210" stroke="#3b82f6" stroke-width="3" stroke-dasharray="6 10" fill="none"/>';
+S.forEach((s,i)=>{const y=n>1?30+i*(240/(n-1)):150,c=!s.up?'#ef4444':s.u>1?'#f59e0b':'#3b82f6';
+h+='<path '+(s.up?'class="flow"':'')+' d="M320 150C400 150 400 '+y+' 470 '+y+'" stroke="'+c+'" stroke-width="'+(1+s.sh*14)+'" stroke-dasharray="'+(s.up?'6 10':'2 6')+'" fill="none" opacity=".8"/><rect x="470" y="'+(y-16)+'" width="130" height="32" rx="8" fill="#11141a" stroke="'+c+'"/><text x="482" y="'+(y+4)+'" fill="#f5f7fa" font-family="JetBrains Mono" font-size="11">'+s.n+'</text><text x="590" y="'+(y+4)+'" fill="'+c+'" font-family="JetBrains Mono" font-size="11" text-anchor="end">'+(s.up?Math.round(s.u*100)+'%':'DOWN')+'</text>'});
+$('#tp').innerHTML=h;
+$('#lg').innerHTML=log.map(l=>'<div><b>'+l.t+'</b> '+l.m+'</div>').join('')||'<div>No events yet</div>';
+$('#tb').innerHTML='<tr><th>Server</th><th>Load</th><th>Share</th><th>Status</th></tr>'+S.map(s=>'<tr><td>'+s.n+'</td><td><div class="bar"><i style="width:'+Math.min(100,s.u*100)+'%;background:'+(s.u>1?'#f59e0b':'#3b82f6')+'"></i></div></td><td>'+(s.sh*100).toFixed(0)+'%</td><td><span class="st '+(!s.up?'dn':s.u>1?'dg':'up')+'">'+(!s.up?'down':s.u>1?'degraded':'healthy')+'</span></td></tr>').join('');
+$('#rq').innerHTML='<tr><th>Request</th><th>Client</th><th>Routed to</th><th>Time</th></tr>'+[0,1,2,3,4].map(()=>{let r=Math.random(),p=S[0];for(const x of S){if((r-=x.sh)<=0){p=x;break}}return'<tr><td>GET /api/'+Math.floor(Math.random()*900+100)+'</td><td>10.0.'+Math.floor(Math.random()*40)+'.'+Math.floor(Math.random()*250)+'</td><td>'+p.n+'</td><td>'+Math.round(15/(1-Math.min(p.u,.97)))+' ms</td></tr>'}).join('');
+line($('#c1'),[hist.map(x=>x.r),hist.map(x=>x.p)],['#3b82f6','#ffffff'],600);
+if($('#an').classList.contains('on'))an();if($('#opt').classList.contains('on'))opt()}
+function line(cv,ser,cols,mx,xl){const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*d;cv.height=h*d;const g=cv.getContext('2d');g.scale(d,d);g.clearRect(0,0,w,h);g.strokeStyle='#1e232c';g.lineWidth=1;g.fillStyle='#8a93a3';g.font='10px JetBrains Mono,monospace';
+for(let i=0;i<=4;i++){const y=8+(h-24)*i/4;g.beginPath();g.moveTo(34,y);g.lineTo(w,y);g.stroke();g.fillText(Math.round(mx*(1-i/4)),0,y+3)}
+ser.forEach((s,k)=>{g.strokeStyle=cols[k];g.lineWidth=2;g.beginPath();s.forEach((v,i)=>{const x=34+(w-40)*i/Math.max(1,s.length-1),y=8+(h-24)*(1-Math.min(v,mx)/mx);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()});if(xl){g.fillStyle='#8a93a3';g.fillText(xl[0],34,h-2);g.fillText(xl[1],w-40,h-2)}}
+function pool(){$('#pool').innerHTML='<table><tr><th>Server</th><th>Capacity (req/s)</th><th>Weight</th><th></th></tr>'+S.map((s,i)=>'<tr><td>'+s.n+'</td><td><div class="row" style="margin:0"><input type="range" min="20" max="200" value="'+s.c+'" oninput="S['+i+'].c=+this.value;this.nextSibling.textContent=this.value"><span class="d">'+s.c+'</span></div></td><td>'+s.w+'</td><td><button class="btn" onclick="kill('+i+')">'+(s.up?'Stop':'Restore')+'</button></td></tr>').join('')+'</table>'}
+function kill(i){S[i].up=!S[i].up;ev((S[i].up?'Restored ':'Failure: ')+S[i].n,S[i].up?'ok':'er');pool()}
+function an(){const R=last.R||240,r=ALG.map((_,a)=>ev2(a,R,S,3)),sla=+$('#sla').value;$('#a1').textContent=ALG[r.reduce((b,x,i)=>x.f>r[b].f?i:b,0)];$('#a2').textContent=ALG[r.reduce((b,x,i)=>x.p<r[b].p?i:b,0)];
+$('#a3').textContent=r.filter(x=>x.p<=sla).length+' of 4 pass';
+$('#cmp').innerHTML='<tr><th>Algorithm</th><th>p95</th><th>Errors</th><th>Fairness</th><th>SLA</th></tr>'+r.map((x,i)=>'<tr><td style="color:'+COL[i]+'">'+ALG[i]+'</td><td>'+Math.round(x.p)+'</td><td>'+(x.err*100).toFixed(1)+'%</td><td>'+x.f.toFixed(2)+'</td><td><span class="st '+(x.p<=sla?'up':'dn')+'">'+(x.p<=sla?'pass':'fail')+'</span></td></tr>').join('');
+const xs=[];for(let q=50;q<=500;q+=25)xs.push(q);line($('#c2'),ALG.map((_,a)=>xs.map(q=>ev2(a,q,S,3).p)),COL,1500,['50 req/s','500 req/s']);
+$('#lgd').innerHTML=ALG.map((a,i)=>'<span class="chip" style="color:'+COL[i]+'">'+a+'</span>').join('')}
+function opt(){const R=last.R||240,r=ALG.map((_,a)=>ev2(a,R,S,3)),b=r.reduce((m,x,i)=>x.p<r[m].p?i:m,0);
+$('#rc').innerHTML='<b>Use '+ALG[b]+'</b> with '+S.filter(s=>s.up).length+' healthy servers.<br><span class="d">At '+Math.round(R)+' req/s it gives p95 of '+Math.round(r[b].p)+' ms against '+Math.round(r[alg].p)+' ms for your current choice ('+ALG[alg]+'). Servers differ in capacity, so capacity-aware algorithms spread load better than plain Round Robin.</span>';
+$('#tr').textContent='needs '+Math.ceil(+$('#tl').value/(80*.7))+' servers at 70% target utilization'}
+const TT={cc:['Command Center','Live view of traffic and servers'],lab:['Simulation Lab','Build the pool and generate traffic'],an:['Analytics & Comparison','Compare algorithms under load'],opt:['Optimization & Reports','Scale, plan and export']};function go(p){$('#tt1').textContent=TT[p][0];$('#tt2').textContent=TT[p][1];document.querySelectorAll('.pg').forEach(x=>x.classList.toggle('on',x.id==p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.p==p));location.hash=p;draw();if(p=='an')an();if(p=='opt')opt();if(p=='lab')pool()}
+$('#alg').innerHTML=ALG.map((a,i)=>'<option value="'+i+'"'+(i==2?' selected':'')+'>'+a+'</option>').join('');
+$('#alg').onchange=e=>{alg=+e.target.value;ev('Algorithm switched to '+ALG[alg],'ok');tick()};
+$('#pt').innerHTML=Object.keys(PAT).map(k=>'<button class="btn'+(k==pat?' on':'')+'" data-k="'+k+'">'+PAT[k]+'</button>').join('');
+$('#pt').onclick=e=>{const k=e.target.dataset.k;if(!k)return;pat=k;t=0;document.querySelectorAll('#pt .btn').forEach(b=>b.classList.toggle('on',b.dataset.k==k));$('#sc').textContent=PAT[k]+' traffic';ev('Traffic pattern: '+PAT[k],'ok')};
+$('#tg').onclick=()=>{run=!run;$('#tg').textContent=run?'Pause':'Resume';$('#rs').textContent=run?'Running':'Paused';$('#dt').style.background=run?'':'#8a93a3'};
+$('#fl').onclick=()=>{const u=S.map((s,i)=>i).filter(i=>S[i].up);if(u.length>1)kill(u[Math.floor(Math.random()*u.length)])};
+$('#add').onclick=()=>{if(S.length<8){S.push({n:'srv-0'+(S.length+1),c:80,w:2,up:1,u:0,sh:0});ev('Added '+S[S.length-1].n,'ok');pool()}};
+$('#dk').onclick=()=>{const d=$('#dk').textContent=='Simulated';$('#dk').textContent=d?'Docker (3 containers)':'Simulated';$('#md').textContent=d?'Docker':'Simulated';ev(d?'Switched to Docker validation mode':'Back to simulated mode','ok')};
+$('#sla').oninput=()=>{an();draw()};$('#tl').oninput=opt;
+$('#hi').oninput=e=>{hi=+e.target.value;$('#hv').textContent=hi+'%'};$('#lo').oninput=e=>{lo=+e.target.value;$('#lv').textContent=lo+'%'};
+$('#ex').onclick=()=>{const q=$('#toast');q.textContent='Report generated: charts, settings and recommendation (demo)';q.style.display='block';setTimeout(()=>q.style.display='none',2500)};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+$('#rst').onclick=()=>{t=0;hist=[];log=[];ex=0;S.length=5;S.forEach((s,i)=>{s.up=1;s.c=[120,120,80,80,40][i]});ev('Simulation reset','ok');pool();tick()};$('#spd').onchange=e=>{clearInterval(iv);iv=setInterval(tick,+e.target.value)};
+ev('Simulation started','ok');tick();go(['cc','lab','an','opt'].includes(location.hash.slice(1))?location.hash.slice(1):'cc');iv=setInterval(tick,1000);addEventListener('resize',draw);
+</script></body></html>
