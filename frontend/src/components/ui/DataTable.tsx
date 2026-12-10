@@ -16,6 +16,7 @@ export interface DataTableProps<T> {
   rows: ReadonlyArray<T>
   rowKey?: (row: T, index: number) => string | number
   emptyMessage?: string
+  embedded?: boolean
   className?: string
 }
 
@@ -30,12 +31,14 @@ export function DataTable<T extends object>({
   rows,
   rowKey,
   emptyMessage = 'No data available.',
+  embedded = false,
   className = '',
 }: DataTableProps<T>) {
+  const wrapperClass = embedded
+    ? 'overflow-x-auto'
+    : 'overflow-x-auto rounded-panel border border-border bg-panel'
   return (
-    <div
-      className={`overflow-x-auto rounded-panel border border-border bg-panel ${className}`.trim()}
-    >
+    <div className={`${wrapperClass} ${className}`.trim()}>
       <table className="w-full border-collapse text-left">
         <thead>
           <tr className="border-b border-border bg-panel2">

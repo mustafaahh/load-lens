@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
 export type MetricTone = 'default' | 'accent' | 'ok' | 'warn' | 'danger'
+export type MetricSurface = 'panel' | 'panel2'
 
 export interface MetricCardProps {
   label: string
@@ -8,6 +9,7 @@ export interface MetricCardProps {
   unit?: string
   subtext?: ReactNode
   tone?: MetricTone
+  surface?: MetricSurface
   className?: string
 }
 
@@ -19,17 +21,23 @@ const TONE_VALUE_CLASSES: Record<MetricTone, string> = {
   danger: 'text-danger',
 }
 
+const SURFACE_CLASSES: Record<MetricSurface, string> = {
+  panel: 'bg-panel',
+  panel2: 'bg-panel2',
+}
+
 export function MetricCard({
   label,
   value,
   unit,
   subtext,
   tone = 'default',
+  surface = 'panel2',
   className = '',
 }: MetricCardProps) {
   return (
     <div
-      className={`flex flex-col gap-1.5 rounded-panel border border-border bg-panel2 p-4 ${className}`.trim()}
+      className={`flex flex-col gap-1.5 rounded-panel border border-border p-[14px] ${SURFACE_CLASSES[surface]} ${className}`.trim()}
     >
       <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-muted">
         {label}

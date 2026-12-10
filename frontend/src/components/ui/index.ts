@@ -9,7 +9,7 @@ export type {
 } from './DataTable'
 
 export { MetricCard } from './MetricCard'
-export type { MetricCardProps, MetricTone } from './MetricCard'
+export type { MetricCardProps, MetricSurface, MetricTone } from './MetricCard'
 
 export { Panel } from './Panel'
 export type { PanelProps } from './Panel'

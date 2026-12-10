@@ -72,3 +72,19 @@
     box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
   }
 }
+
+@keyframes ll-flow-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.ll-flow {
+  animation: ll-flow-dash 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ll-flow {
+    animation: none;
+  }
+}

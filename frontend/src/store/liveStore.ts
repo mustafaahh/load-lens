@@ -117,6 +117,7 @@ export interface LiveStoreState {
   algorithm: AlgorithmId
   mode: RunMode
   speed: SimulationSpeed
+  slaTargetMs: number
   runState: RunLifecycleState
   wsStatus: WsConnectionStatus
   engineStatus: EngineHealthStatus
@@ -140,6 +141,7 @@ export interface LiveStoreState {
   setAlgorithm: (algorithm: AlgorithmId) => void
   setSpeed: (speed: SimulationSpeed) => void
   setMode: (mode: RunMode) => void
+  setSlaTargetMs: (slaTargetMs: number) => void
   setWsStatus: (wsStatus: WsConnectionStatus) => void
   setEngineStatus: (engineStatus: EngineHealthStatus) => void
   setBootstrapping: (isBootstrapping: boolean) => void
@@ -155,6 +157,7 @@ export const useLiveStore = create<LiveStoreState>((set) => ({
   algorithm: 'least_connections',
   mode: 'Simulated',
   speed: 1,
+  slaTargetMs: 300,
   runState: 'idle',
   wsStatus: 'disconnected',
   engineStatus: 'checking',
@@ -269,6 +272,11 @@ export const useLiveStore = create<LiveStoreState>((set) => ({
   setAlgorithm: (algorithm) => set({ algorithm }),
   setSpeed: (speed) => set({ speed }),
   setMode: (mode) => set({ mode }),
+  setSlaTargetMs: (slaTargetMs) =>
+    set({
+      slaTargetMs:
+        Number.isFinite(slaTargetMs) && slaTargetMs > 0 ? slaTargetMs : 300,
+    }),
   setWsStatus: (wsStatus) => set({ wsStatus }),
   setEngineStatus: (engineStatus) => set({ engineStatus }),
   setBootstrapping: (isBootstrapping) => set({ isBootstrapping }),
