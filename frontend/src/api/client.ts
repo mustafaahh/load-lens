@@ -84,16 +84,26 @@ export interface RunCreateRequest {
   algorithm?: AlgorithmId
 }
 
+export interface ServerSummary {
+  id: string
+  traffic_share: number
+  avg_utilization: number
+  requests_handled: number
+}
+
 export interface RunSummary {
-  total_offered: number
-  total_served: number
-  total_dropped: number
+  total_requests: number
+  total_errors: number
   error_rate: number
+  avg_served_rps: number
   p50_ms: number
   p95_ms: number
   p99_ms: number
+  peak_p95_ms: number
   avg_fairness: number
-  duration_s: number
+  per_server: ServerSummary[]
+  failure_detection_seconds: number[]
+  sla_violation_seconds: number
 }
 
 export interface RunResponse {
