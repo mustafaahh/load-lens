@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ALGORITHM_OPTIONS, api } from '../api/client'
 import type {
@@ -13,6 +13,7 @@ import type {
 import { Button, Panel, Slider } from '../components/ui'
 import { createAndConnectRun, useLiveStore } from '../store/liveStore'
 import { useToastStore } from '../store/toastStore'
+import { getRealTestStatus, runRealTest } from '../api/client'
 
 interface PatternParamMeta {
   key: string
@@ -593,6 +594,51 @@ export function SimulationLab() {
 
   const busy = isSaving || isDeleting || isStarting
 
+  // ---- Real container test state ----
+  const [realStatus, setRealStatus] = useState<{ running: boolean }>({ running: false })
+  const [realMode, setRealMode] = useState(false)
+  const [realRunning, setRealRunning] = useState(false)
+  const [realResult, setRealResult] = useState<null | {
+    comparison: { accuracy_score: number; traffic_share_diff_pct: number; p95_rel_diff_pct: number; error_rate_diff_pct: number }
+    simulator: { p95_ms: number; error_rate: number; per_server: Record<string, number> }
+    real: { p95_ms: number; error_rate: number; per_server: Record<string, number> }
+  }>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    const check = async () => {
+      try {
+        const s = await getRealTestStatus()
+        if (!cancelled) setRealStatus({ running: !!s.running })
+      } catch {
+        if (!cancelled) setRealStatus({ running: false })
+      }
+    }
+    check()
+    const id = setInterval(check, 5000)
+    return () => { cancelled = true; clearInterval(id) }
+  }, [])
+
+  const handleRunReal = async () => {
+    if (!draft) {
+      pushToast('danger', 'No scenario', 'No active scenario to test.')
+      return
+    }
+    setRealRunning(true)
+    setRealResult(null)
+    try {
+      const res = await runRealTest({
+        scenario: draft,
+        algorithm: (useLiveStore.getState().algorithm ?? 'round_robin') as AlgorithmId,
+      })
+      setRealResult(res)
+      pushToast('ok', 'Real test complete', `Accuracy: ${res.comparison.accuracy_score.toFixed(1)}%`)
+    } catch (err) {
+      pushToast('danger', 'Real test failed', err instanceof Error ? err.message : 'Unknown error')
+    } finally {
+      setRealRunning(false)
+    }
+  }
   return (
     <div className="flex flex-col gap-3">
       <Panel bodyClassName="p-3">
@@ -1030,7 +1076,7 @@ export function SimulationLab() {
                   >
                     <span>
                       <b className="font-normal text-text">{ev.at_s}s</b>{' '}
-                      {ev.server_id} → {ev.kind}
+                      {ev.server_id} â†’ {ev.kind}
                       {ev.kind === 'slow' ? ` (${ev.factor}x)` : ''}
                     </span>
                     <Button
@@ -1047,20 +1093,36 @@ export function SimulationLab() {
           </Panel>
 
           <Panel title="Real containers">
-            <label className="flex cursor-not-allowed items-center justify-between gap-3 opacity-60">
+            <label className={`flex items-center justify-between gap-3 ${realStatus.running ? '' : 'cursor-not-allowed opacity-60'}`}>
               <span className="text-xs text-text">Real container mode</span>
               <input
                 type="checkbox"
                 aria-label="Real container mode"
-                disabled
-                checked={false}
-                readOnly
-                className="h-4 w-4 cursor-not-allowed accent-accent"
+                disabled={!realStatus.running || realRunning}
+                checked={realMode}
+                onChange={(e) => setRealMode(e.target.checked)}
+                className={`h-4 w-4 ${realStatus.running ? 'cursor-pointer accent-accent' : 'cursor-not-allowed accent-accent'}`}
               />
             </label>
             <p className="mt-2 mb-0 font-mono text-[11px] text-muted">
-              available after Docker setup
+              {realStatus.running ? 'Docker stack detected' : 'Docker stack not running — start it with docker compose up -d'}
             </p>
+            {realMode && (
+              <div className="mt-3 flex flex-col gap-2">
+                <Button
+                  variant="primary"
+                  disabled={realRunning}
+                  onClick={handleRunReal}
+                >
+                  {realRunning ? 'Running real test…' : 'Run real test'}
+                </Button>
+                {realResult && (
+                  <p className="m-0 font-mono text-[11px] text-muted">
+                    Accuracy: {realResult.comparison.accuracy_score.toFixed(1)}%
+                  </p>
+                )}
+              </div>
+            )}
           </Panel>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { AlgorithmId } from '../api/client'
 import { ALGORITHM_META } from '../components/analytics/algorithmMeta'
@@ -262,6 +262,14 @@ export function Analytics() {
     void runSweep(scenario, minVal, maxVal, stepVal, { force: true })
   }
 
+  const [realResult] = useState<any>(() => {
+    try {
+      const raw = localStorage.getItem('loadlens:lastRealTest')
+      return raw ? JSON.parse(raw) : null
+    } catch {
+      return null
+    }
+  })
   const handleRetryCompare = () => {
     if (!scenario) {
       return
@@ -289,7 +297,7 @@ export function Analytics() {
             </div>
           ) : (
             <div className="flex flex-col gap-1">
-              <div className="font-mono text-xl font-semibold text-muted">—</div>
+              <div className="font-mono text-xl font-semibold text-muted">â€”</div>
               <div className="font-mono text-[11px] text-muted">
                 {compareError ? 'Comparison unavailable' : 'No scenario data'}
               </div>
@@ -314,7 +322,7 @@ export function Analytics() {
             </div>
           ) : (
             <div className="flex flex-col gap-1">
-              <div className="font-mono text-xl font-semibold text-muted">—</div>
+              <div className="font-mono text-xl font-semibold text-muted">â€”</div>
               <div className="font-mono text-[11px] text-muted">
                 {compareError ? 'Comparison unavailable' : 'No scenario data'}
               </div>
@@ -349,7 +357,7 @@ export function Analytics() {
                 {slaPassingCount} of {comparisonRows.length} pass
               </span>
             ) : (
-              <span className="font-mono text-xs text-muted">—</span>
+              <span className="font-mono text-xs text-muted">â€”</span>
             )}
           </div>
         </Panel>
@@ -497,9 +505,45 @@ export function Analytics() {
       </div>
 
       <Panel title="Simulator vs real" className="min-w-0">
-        <p className="m-0 text-[13px] text-muted">
-          Run the real container test from the Simulation Lab to compare
-        </p>
+        {realResult ? (
+          <div className="flex flex-col gap-3">
+            <div className="flex items-baseline gap-2">
+              <span className="font-mono text-[28px] font-medium text-accent">
+                {realResult.comparison.accuracy_score.toFixed(1)}%
+              </span>
+              <span className="text-[12px] text-muted">accuracy</span>
+            </div>
+            <DataTable
+              columns={[
+                { key: 'metric', header: 'Metric' },
+                { key: 'sim', header: 'Simulator' },
+                { key: 'real', header: 'Real' },
+              ]}
+              rows={[
+                {
+                  id: 'p95',
+                  metric: 'p95 (ms)',
+                  sim: realResult.simulator.p95_ms.toFixed(1),
+                  real: realResult.real.p95_ms.toFixed(1),
+                },
+                {
+                  id: 'err',
+                  metric: 'Error rate',
+                  sim: (realResult.simulator.error_rate * 100).toFixed(2) + '%',
+                  real: (realResult.real.error_rate * 100).toFixed(2) + '%',
+                },
+              ]}
+              rowKey={(r) => String(r.id)}
+            />
+            <p className="m-0 text-[11px] text-muted">
+              Traffic share differs by {realResult.comparison.traffic_share_diff_pct.toFixed(1)} pts · p95 by {realResult.comparison.p95_rel_diff_pct.toFixed(1)}%
+            </p>
+          </div>
+        ) : (
+          <p className="m-0 text-[13px] text-muted">
+            Run the real container test from the Simulation Lab to compare
+          </p>
+        )}
       </Panel>
     </div>
   )

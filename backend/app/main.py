@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -13,6 +13,7 @@ from app.routers import (
     health_router,
     live_router,
     reports_router,
+    realtest_router,
     runs_router,
     scenarios_router,
 )
@@ -55,6 +56,7 @@ def create_app() -> FastAPI:
     application.include_router(live_router)
     application.include_router(analysis_router)
     application.include_router(reports_router)
+    application.include_router(realtest_router)
     return application
 
 

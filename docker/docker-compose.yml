@@ -1,0 +1,87 @@
+﻿services:
+  srv-01:
+    build: ./server_app
+    environment:
+      - SERVER_NAME=srv-01
+      - CAPACITY_RPS=120
+      - BASE_LATENCY_MS=15
+    ports:
+      - "8101:8000"
+    mem_limit: 96m
+    restart: unless-stopped
+    networks:
+      - loadlens-net
+
+  srv-02:
+    build: ./server_app
+    environment:
+      - SERVER_NAME=srv-02
+      - CAPACITY_RPS=120
+      - BASE_LATENCY_MS=15
+    ports:
+      - "8102:8000"
+    mem_limit: 96m
+    restart: unless-stopped
+    networks:
+      - loadlens-net
+
+  srv-03:
+    build: ./server_app
+    environment:
+      - SERVER_NAME=srv-03
+      - CAPACITY_RPS=80
+      - BASE_LATENCY_MS=15
+    ports:
+      - "8103:8000"
+    mem_limit: 96m
+    restart: unless-stopped
+    networks:
+      - loadlens-net
+
+  srv-04:
+    build: ./server_app
+    environment:
+      - SERVER_NAME=srv-04
+      - CAPACITY_RPS=80
+      - BASE_LATENCY_MS=15
+    ports:
+      - "8104:8000"
+    mem_limit: 96m
+    restart: unless-stopped
+    networks:
+      - loadlens-net
+
+  srv-05:
+    build: ./server_app
+    environment:
+      - SERVER_NAME=srv-05
+      - CAPACITY_RPS=40
+      - BASE_LATENCY_MS=15
+    ports:
+      - "8105:8000"
+    mem_limit: 96m
+    restart: unless-stopped
+    networks:
+      - loadlens-net
+
+  haproxy:
+    image: haproxy:2.9
+    ports:
+      - "8080:8080"
+      - "8404:8404"
+    volumes:
+      - ./haproxy:/usr/local/etc/haproxy:ro
+    mem_limit: 64m
+    restart: unless-stopped
+    depends_on:
+      - srv-01
+      - srv-02
+      - srv-03
+      - srv-04
+      - srv-05
+    networks:
+      - loadlens-net
+
+networks:
+  loadlens-net:
+    driver: bridge

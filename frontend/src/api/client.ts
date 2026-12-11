@@ -1,4 +1,4 @@
-export type AlgorithmId =
+﻿export type AlgorithmId =
   | 'round_robin'
   | 'weighted_round_robin'
   | 'least_connections'
@@ -484,4 +484,44 @@ export const api = {
 
   getReportDownloadUrl: (reportId: string): string =>
     getApiUrl(`/reports/${encodeURIComponent(reportId)}/download`),
+}
+
+// ---- Real container test (Docker validation) ----
+export interface RealTestStatus {
+  running: boolean
+  error?: string
+  output?: string
+}
+
+export interface RealTestRequest {
+  scenario: ScenarioConfig
+  algorithm: AlgorithmId
+}
+
+export interface RealTestPerServer {
+  p95_ms: number
+  error_rate: number
+  per_server: Record<string, number>
+}
+
+export interface RealTestResponse {
+  simulator: RealTestPerServer
+  real: RealTestPerServer
+  comparison: {
+    traffic_share_diff_pct: number
+    p95_rel_diff_pct: number
+    error_rate_diff_pct: number
+    accuracy_score: number
+  }
+}
+
+export async function getRealTestStatus(): Promise<RealTestStatus> {
+  return apiRequest<RealTestStatus>('/realtest/status')
+}
+
+export async function runRealTest(body: RealTestRequest): Promise<RealTestResponse> {
+  return apiRequest<RealTestResponse>('/realtest/run', {
+    method: 'POST',
+    body: JSON.stringify(body),
+  })
 }
