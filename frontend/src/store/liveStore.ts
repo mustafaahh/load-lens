@@ -139,6 +139,7 @@ export interface LiveStoreState {
   pushTick: (tick: LiveTick) => void
   setRunState: (runState: RunLifecycleState) => void
   setAlgorithm: (algorithm: AlgorithmId) => void
+  applyScenarioAlgorithm: (algorithm: AlgorithmId) => void
   setSpeed: (speed: SimulationSpeed) => void
   setMode: (mode: RunMode) => void
   setSlaTargetMs: (slaTargetMs: number) => void
@@ -270,6 +271,20 @@ export const useLiveStore = create<LiveStoreState>((set) => ({
 
   setRunState: (runState) => set({ runState }),
   setAlgorithm: (algorithm) => set({ algorithm }),
+  applyScenarioAlgorithm: (algorithm) =>
+    set((state) => ({
+      algorithm,
+      run: state.run
+        ? {
+            ...state.run,
+            algorithm,
+            config: {
+              ...state.run.config,
+              algorithm,
+            },
+          }
+        : null,
+    })),
   setSpeed: (speed) => set({ speed }),
   setMode: (mode) => set({ mode }),
   setSlaTargetMs: (slaTargetMs) =>
