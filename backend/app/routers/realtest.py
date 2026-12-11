@@ -55,7 +55,7 @@ async def realtest_run(body: RealTestRequest):
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"HAProxy config failed: {exc}")
 
-    real = await run_load(scenario, "http://localhost:8080")
+    real = await run_load(scenario, "http://localhost:8081")
 
     sim = Simulation(scenario)
     steps = sim.run()
